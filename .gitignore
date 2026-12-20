@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+*_privy_clean.*
+*.pptx
+*.pdf
+*.docx
+*.rar
