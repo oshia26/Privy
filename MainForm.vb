@@ -57,6 +57,7 @@ Namespace PrivyVB
 
         Private Sub InitializeUI()
             Me.Text = "PRIVY — Pembersih metadata dan sensor visual"
+            Me.Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath)
             Me.AutoScaleDimensions = New SizeF(96, 96)
             Me.AutoScaleMode = AutoScaleMode.Dpi
             Me.Size = New Size(1200, 740)
@@ -85,19 +86,23 @@ Namespace PrivyVB
                 .Padding = New Padding(14, 10, 14, 10)
             }
 
+            Dim logo As New PictureBox With {
+                .Image = Me.Icon.ToBitmap(), .SizeMode = PictureBoxSizeMode.Zoom,
+                .Size = New Size(34, 34), .Location = New Point(14, 12)
+            }
             Dim lblBrand As New Label With {
                 .Text = "PRIVY",
                 .ForeColor = Color.White,
                 .Font = New Font("Segoe UI", 15.0F, FontStyle.Bold),
                 .AutoSize = True,
-                .Location = New Point(16, 14)
+                .Location = New Point(52, 14)
             }
             Dim lblTagline As New Label With {
                 .Text = "Privasi gambar",
                 .ForeColor = Color.FromArgb(203, 213, 225),
                 .Font = New Font("Segoe UI", 9.5F),
                 .AutoSize = True,
-                .Location = New Point(96, 20)
+                .Location = New Point(132, 20)
             }
 
             Dim flowBtns As New FlowLayoutPanel With {
@@ -125,7 +130,7 @@ Namespace PrivyVB
             AddHandler _btnSimpan.Click, AddressOf OnSimpanHasil
 
             flowBtns.Controls.AddRange({btnBuka, _btnUndo, _btnReset, _btnSimpan})
-            topBar.Controls.AddRange({lblBrand, lblTagline, flowBtns})
+            topBar.Controls.AddRange({logo, lblBrand, lblTagline, flowBtns})
 
             ' =================================================================
             ' RIGHT SIDEBAR (3 Pilar Privy)
@@ -566,4 +571,3 @@ Namespace PrivyVB
         End Sub
     End Class
 End Namespace
-

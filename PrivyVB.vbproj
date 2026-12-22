@@ -6,6 +6,7 @@
     <RootNamespace></RootNamespace>
     <AssemblyName>PrivyVB</AssemblyName>
     <StartupObject>PrivyVB.Program</StartupObject>
+    <ApplicationIcon>logo\privy.ico</ApplicationIcon>
     <OptionStrict>On</OptionStrict>
     <OptionInfer>On</OptionInfer>
   </PropertyGroup>
